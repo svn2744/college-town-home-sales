@@ -1,3 +1,14 @@
+Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+Chart.defaults.color = "#405870";
+Chart.defaults.borderColor = "#e1e9ef";
+Object.assign(Chart.defaults.plugins.tooltip, {
+  backgroundColor: "#102e46",
+  padding: 13,
+  cornerRadius: 7,
+  titleColor: "#9bead9",
+  bodySpacing: 5,
+  displayColors: false,
+});
 const $ = (s) => document.querySelector(s);
 const num = (x) => (x?.trim() ? Number(x) : null);
 const fmt = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -128,12 +139,21 @@ function section(n, title, note, controls = {}) {
       const category = {
         title: axis(headers[0]),
         grid: { display: false },
-        ticks: { autoSkip: false, color: colors },
+        ticks: {
+          autoSkip: false,
+          color: (ctx) => (rows[ctx.index]?.win ? "#006455" : "#36536a"),
+          font: (ctx) => ({ weight: rows[ctx.index]?.win ? 750 : 500 }),
+        },
       };
       const datasets = series.map((j, k) => ({
         label: headers[j],
         data: rows.map((r) => r[j]),
-        backgroundColor: series.length === 1 ? colors : k ? "#99b9d7" : blue,
+        backgroundColor:
+          series.length === 1
+            ? colors
+            : rows.map((r) =>
+                r.win ? (k ? "#60cdbc" : teal) : k ? "#99b9d7" : blue,
+              ),
         borderColor: teal,
         pointRadius: 5,
         pointBackgroundColor: colors,
@@ -176,7 +196,11 @@ function section(n, title, note, controls = {}) {
             y: horizontal ? { ...category, type: "category" } : metric,
           },
           plugins: {
-            title: { ...axis(title), font: { size: 16 } },
+            title: {
+              ...axis(title),
+              color: "#15364f",
+              font: { size: 16, weight: 650 },
+            },
             legend: {
               display: series.length > 1,
               labels: {
@@ -341,6 +365,7 @@ function build(data) {
         return row;
       })
       .sort((a, b) => a[1] - b[1]);
+    showQuality(data, rows);
     return {
       rows,
       answer:
@@ -571,7 +596,8 @@ function parse(r) {
     id: r.listing_id,
     lat: num(r.latitude),
     lng: num(r.longitude),
-    garage: r.has_garage === "1" ? "Yes" : r.has_garage === "0" ? "No" : "Unknown",
+    garage:
+      r.has_garage === "1" ? "Yes" : r.has_garage === "0" ? "No" : "Unknown",
     city: r.city + ", " + r.state,
     campus: r.university,
     p: num(r.sale_price),
@@ -589,7 +615,10 @@ fetch("data/college_town_home_sales.csv")
     return response.text();
   })
   .then((csv) => {
-    const sales = Papa.parse(csv, { header: true, skipEmptyLines: true }).data.map(parse);
+    const sales = Papa.parse(csv, {
+      header: true,
+      skipEmptyLines: true,
+    }).data.map(parse);
     build(sales);
     if (sales.length) initExplorer(sales.filter(valid));
   })

@@ -24,7 +24,7 @@
   flex-wrap: wrap;
 }
 #explorer button {
-  font: 600 14px system-ui;
+  font: 600 14px Inter, system-ui;
   padding: 9px 13px;
   color: #165267;
   background: white;
@@ -247,3 +247,4 @@
     font-size: 12px;
   }
 }
+input,select,#explorer input,#explorer select{font-family:Inter,system-ui,sans-serif}

@@ -15,12 +15,20 @@
     <script defer src="vendor/topojson-client.min.js"></script>
     <script defer src="vendor/nouislider.min.js"></script>
     <script defer src="explorer.js"></script>
+    <link
+      rel="preload"
+      href="vendor/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script defer src="insights.js"></script>
     <script defer src="report.js"></script>
   </head>
   <body>
     <header>
       <div>
-        <small>BDI 475 &nbsp; / &nbsp; HOUSING REPORT</small>
+        <small>U.S. RESIDENTIAL MARKETS</small>
         <h1>College Town Housing Insights</h1>
         <p id="status">Loading sales…</p>
         <p>
@@ -30,6 +38,12 @@
         </p>
       </div>
     </header>
+    <div class="jump" role="navigation" aria-label="Sections">
+      <div>
+        <a href="#explorer">Market Explorer</a><a href="#report">Q1–Q10</a
+        ><a href="#insights">Insights</a><a href="#methods">Data and Methods</a>
+      </div>
+    </div>
     <div id="dashboard">
       <div id="explorer" hidden>
         <div class="row">
@@ -144,11 +158,123 @@
           Medians use available values. Days on market requires both listing and
           contract dates. Distance is measured in straight-line miles.
         </p>
-        <h2>Housing report</h2>
+        <h2 id="report">Housing report</h2>
       </div>
     </div>
     <nav aria-label="Questions"></nav>
     <main></main>
+    <div class="reading">
+      <h2 id="insights">Insights</h2>
+      <section>
+        <h3><b>P1</b>Data Quality</h3>
+        <div id="quality"></div>
+      </section>
+      <section id="reflection">
+        <h3><b>P2</b>Working with a Coding Agent</h3>
+        <p>
+          As a mechanical engineering junior taking BDI 475, I found that the
+          hardest part to hand off was deciding exactly what a number should
+          mean. I gave Codex the analytical requirements for ten questions. Even
+          a phrase like “days on market” needed a precise definition. Using the
+          closing date instead of the contract date would include time after a
+          buyer’s offer was accepted.
+        </p>
+        <p>
+          In a Jupyter notebook, I would use pandas or SQL to filter the sales,
+          group them by city and state, and check the results one table at a
+          time. That approach makes it easy to inspect individual rows. Turning
+          those tables into a site adds another set of tasks. Codex implemented
+          the ten questions and helped connect the charts to interactive filters
+          and deploy the site through GitHub Pages. I reviewed the deployed site
+          and directed the next round of improvements.
+        </p>
+        <p>
+          Codex reported checking 307 displayed numerical values against
+          independent calculations. That distinction matters to me. A chart and
+          a table can agree because they share the same code, including any
+          assumptions in it. I’d use a separate calculation to check a case like
+          Athens, where changing the price range moves the city two places. I
+          still need to decide whether the calculation answers the question I
+          asked.
+        </p>
+      </section>
+      <h2 id="methods">Data and Methods</h2>
+      <section>
+        <h3>Source and coverage</h3>
+        <p>
+          The University of Illinois-Deloitte Foundation Center for Business
+          Emerging Technologies collected the
+          <em>College-town home sales dataset</em>, version 1.0 (2026), from
+          public property listings in March 2026. The records describe completed
+          sales and have not been verified against county records. Partial years
+          may have incomplete coverage.
+        </p>
+        <p>
+          <a href="data/college_town_home_sales.csv">Download the CSV</a> ·
+          <a href="docs/data_description_sheet.md"
+            >Read the data description sheet</a
+          >
+        </p>
+        <dl>
+          <div>
+            <dt>Sales and geography</dt>
+            <dd>
+              Each listing ID counts once. Multiple sales at one address remain
+              separate. Cities combine city and state. The university field
+              assigns the nearest campus. Distance is straight-line miles to its
+              landmark. Map markers use the median latitude and longitude of
+              each city’s in-range sales.
+            </dd>
+          </div>
+          <div>
+            <dt>Prices and exceptions</dt>
+            <dd>
+              We use $10,000 through $5,000,000. Q2 includes all prices. Q3
+              ranks city means both before and after applying the range. Q9
+              counts all sales with a valid closing date at any price. Years and
+              months come from the sale date.
+            </dd>
+          </div>
+          <div>
+            <dt>Time and missing values</dt>
+            <dd>
+              Days on market equals contract date minus listing date. Both dates
+              are required. Same-day contracts count as zero. Missing dates vary
+              by city, so results describe only sales with both dates. Missing
+              numbers are omitted from the relevant calculation. Q10 counts all
+              matches but uses only known distances for its median.
+            </dd>
+          </div>
+          <div>
+            <dt>Property taxes</dt>
+            <dd>
+              Q6 requires an in-range price and annual tax strictly above zero
+              and below 10% of that price. For each campus, we divide total
+              eligible tax by total sale price for those same sales and multiply
+              by 100.
+            </dd>
+          </div>
+          <div>
+            <dt>Filters and features</dt>
+            <dd>
+              Filter endpoints are inclusive. Explorer and Q7 match exact
+              bedrooms. Q10 sets a minimum. Garage uses the recorded garage
+              flag. Blank values count as Unknown and Any includes them.
+              Explorer filters leave the report unchanged.
+            </dd>
+          </div>
+          <div>
+            <dt>Ranks and precision</dt>
+            <dd>
+              Rank 1 is the highest mean. Equal values share a rank and all tied
+              winners appear. We compare unrounded values, then display prices
+              to the cent when needed and percentages to two decimals. A dash
+              means no value is available.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
     <footer>
       College-town home sales dataset, version 1.0 (2026). University of
       Illinois-Deloitte Foundation Center for Business Emerging Technologies.
