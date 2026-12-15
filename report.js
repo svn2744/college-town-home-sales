@@ -569,6 +569,9 @@ function parse(r) {
     delta = Date.parse(r.contract_date) - Date.parse(r.list_date);
   return {
     id: r.listing_id,
+    lat: num(r.latitude),
+    lng: num(r.longitude),
+    garage: r.has_garage === "1" ? "Yes" : r.has_garage === "0" ? "No" : "Unknown",
     city: r.city + ", " + r.state,
     campus: r.university,
     p: num(r.sale_price),
@@ -585,11 +588,11 @@ fetch("data/college_town_home_sales.csv")
     if (!response.ok) throw Error(response.status);
     return response.text();
   })
-  .then((csv) =>
-    build(
-      Papa.parse(csv, { header: true, skipEmptyLines: true }).data.map(parse),
-    ),
-  )
+  .then((csv) => {
+    const sales = Papa.parse(csv, { header: true, skipEmptyLines: true }).data.map(parse);
+    build(sales);
+    if (sales.length) initExplorer(sales.filter(valid));
+  })
   .catch((error) => {
     console.error(error);
     $("#status").textContent = "Unable to load the report. Please refresh.";
