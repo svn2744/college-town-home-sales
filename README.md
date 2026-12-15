@@ -42,3 +42,9 @@ For local development, serve the repository root over HTTP with `python3 -m http
 Run `python3 scripts/validate.py` to independently recalculate Q1–Q6 and examples for Q7–Q10 using the read-only SQLite release and Python’s standard library. Compare the output with the expanded report tables. See [validation examples](scripts/README.md). Browser interactions were tested separately using Chromium and Playwright.
 
 The [GitHub Pages workflow](.github/workflows/pages.yml) publishes the repository root on pushes to main. Keep paths relative and preserve the original datasets.
+
+## Display and accessibility
+
+Use the header button to switch themes. The choice stays in local browser storage when available. City markers support Enter and Space. On narrow screens, scroll wide charts and tables within their panels. Report charts also have expandable exact-value tables.
+
+See the [round 3 testing summary](docs/round-3-audit.md) for the numerical checks, tested viewport widths and limitations.
