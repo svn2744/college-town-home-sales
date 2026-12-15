@@ -1,0 +1,141 @@
+body {
+  margin: 0;
+  background: #f2f5f7;
+  color: #162f45;
+  font: 16px/1.55 system-ui;
+}
+header {
+  background: #122f47;
+  color: white;
+  padding: 42px 0 24px;
+}
+header div,
+main,
+nav,
+footer {
+  width: min(1050px, 92%);
+  margin: auto;
+}
+small {
+  color: #87e4d1;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+h1 {
+  font: bold clamp(32px, 5vw, 54px) Georgia;
+  margin: 14px 0;
+}
+header p {
+  max-width: 780px;
+  color: #dae5ef;
+}
+#status {
+  font-weight: 600;
+  color: white;
+}
+nav,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+nav {
+  padding-top: 22px;
+}
+a {
+  color: #066a65;
+}
+nav a,
+b {
+  background: #dbf3ed;
+  color: #00675d;
+  border-radius: 5px;
+  padding: 6px 11px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+}
+nav a:hover {
+  background: #b6e5db;
+}
+section {
+  background: white;
+  margin: 22px 0;
+  padding: clamp(15px, 3vw, 32px);
+  border: 1px solid #dae3e9;
+  border-radius: 12px;
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+}
+b {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+p {
+  margin: 8px 0;
+  color: #506478;
+}
+.answer {
+  color: #075f58;
+  font-size: 18px;
+  font-weight: 650;
+  margin: 16px 0;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 100%;
+}
+input,
+select {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid #98aebb;
+  background: white;
+  color: inherit;
+  border-radius: 5px;
+  font: 16px system-ui;
+}
+input {
+  width: 170px;
+}
+.scroll {
+  overflow: auto;
+}
+.plot {
+  min-width: 640px;
+  position: relative;
+}
+summary {
+  cursor: pointer;
+  color: #00675d;
+  font-weight: bold;
+  padding-top: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+:first-child:is(td, th) {
+  text-align: left;
+}
+.win {
+  background: #dbf3ed;
+  font-weight: bold;
+}
+footer {
+  padding-bottom: 40px;
+  font-size: 14px;
+}
