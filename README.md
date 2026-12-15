@@ -1,51 +1,44 @@
-# [Your site's title]
+# College Town Housing Insights
 
-## Start here (delete this section before you submit)
+[Open the live dashboard](https://svn2744.github.io/college-town-home-sales/)
 
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
+Compare home prices, time on market, taxes and distance to campus across 18 cities near 11 U.S. universities. The site describes completed sales in the dataset. It does not estimate current property values.
 
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
+## Explore the markets
 
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
+- **Market Explorer** filters by campus, city, closing year, exact bedrooms, garage, price and distance. Drag either distance handle or enter miles directly. Select a city marker to filter, zoom to separate nearby markers, or clear the map selection.
+- **Results** include four summary measures, a price histogram, monthly closings and city medians. Select a column heading to sort the paginated sale records. Copy View Link shares the current filters and comparison choices through URL parameters.
+- **Campus comparison** replaces the Explorer’s city and campus selections with two chosen campuses. Other filters still apply. Each pair of bars uses its own scale.
+- **Housing report** contains ten questions with written answers, charts and expandable tables. Explorer changes never affect it. Q1–Q6 use fixed populations. Q7–Q10 each have independent controls.
+- **Insights** examines extreme sale prices and reflects on using Codex. **Data and Methods** explains definitions, exceptions and limitations.
 
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
+## Data and methods
 
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
+The [College-town home sales dataset](data/college_town_home_sales.csv), version 1.0 (2026), contains 35,442 completed sales. The University of Illinois-Deloitte Foundation Center for Business Emerging Technologies collected public listing records in March 2026. See the [data description sheet](docs/data_description_sheet.md) for coverage, provenance and quality issues. The repository also preserves the original Excel, SQLite, DuckDB and Parquet releases.
 
-## What this site is for
+Each listing ID represents one sale. Repeated addresses remain separate. A city combines city and state. Campus areas follow the university field. Map coordinates use each city’s median latitude and median longitude among in-range sales. Campus distance is straight-line mileage. All filter endpoints are inclusive. The default range of $10,000–$5,000,000 limits the influence of unusually low and high prices.
 
-_Replace this line with your site's question and audience, or a short description of the site._
+| Question | Calculation |
+| --- | --- |
+| Q1 | City median sale prices, highest first |
+| Q2 | All prices, with gap equal to 100 × (mean − median) / median |
+| Q3 | City mean ranks using all prices and then in-range prices, highest first |
+| Q4 | Campus median price change from 2024 to 2025 as a percentage of the 2024 median |
+| Q5 | Campus median days from listing to contract, requiring both dates |
+| Q6 | 100 × total annual tax / total sale price, using the same in-range sales with tax strictly above zero and below 10% of price |
+| Q7 | City median prices and counts for exactly the selected bedrooms |
+| Q8 | City median days and counts for the selected price range intersected with the default range, requiring both dates |
+| Q9 | Monthly closings for one city and year, including zero months and all prices with valid closing dates |
+| Q10 | Matching sale count and median known distance within the selected campus, budget and minimum bedrooms |
 
-## Live site
+Years and months use sale dates. Partial years can understate activity. Missing numbers are never set to zero. Same-day contracts count as zero days. Date availability varies by city. Blank garage flags count as Unknown. The analysis avoids unreliable home classifications and square-footage ratios. Comparisons use unrounded values and report all ties.
 
-https://your-username.github.io/your-repo-name/
+## Implementation and validation
 
-## Data notes
+Codex assisted with implementation and testing. Static HTML, CSS and JavaScript load the CSV through Papa Parse. Chart.js renders charts, Leaflet and TopoJSON render [US Atlas](https://github.com/topojson/us-atlas) boundaries, and noUiSlider provides the distance control. Inter and the browser libraries are bundled locally with their licenses.
 
-_Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
+For local development, serve the repository root over HTTP with `python3 -m http.server 8000` and visit [localhost](http://localhost:8000/). No build step or package installation is required.
 
-## Tools we used
+Run `python3 scripts/validate.py` to independently recalculate Q1–Q6 and examples for Q7–Q10 using the read-only SQLite release and Python’s standard library. Compare the output with the expanded report tables. See [validation examples](scripts/README.md). Browser interactions were tested separately using Chromium and Playwright.
 
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
-
-## Citation
-
-College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
-
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
+The [GitHub Pages workflow](.github/workflows/pages.yml) publishes the repository root on pushes to main. Keep paths relative and preserve the original datasets.

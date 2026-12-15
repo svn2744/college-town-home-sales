@@ -167,10 +167,20 @@ function initExplorer(sales) {
     const existing = Chart.getChart(canvas);
     existing?.destroy();
     const valueAxis = {
+      title: {
+        display: true,
+        text: horizontal ? "Median price (USD)" : "Sales",
+        font: { weight: 600 },
+      },
       beginAtZero: true,
       ticks: { precision: 0, callback: horizontal ? usd : fmt },
     };
     const categories = {
+      title: {
+        display: true,
+        text: horizontal ? "City" : line ? "Closing month" : "Sale price (USD)",
+        font: { weight: 600 },
+      },
       grid: { display: false },
       ticks: { autoSkip: !horizontal, font: { size: 11 } },
     };
@@ -203,6 +213,9 @@ function initExplorer(sales) {
         plugins: {
           legend: { display: false },
           tooltip: {
+            mode: "index",
+            intersect: false,
+            axis: horizontal ? "y" : "x",
             callbacks: {
               label: (item) =>
                 horizontal ? usd(item.raw) : fmt(item.raw) + " sales",
