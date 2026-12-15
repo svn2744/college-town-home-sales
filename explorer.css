@@ -1,0 +1,249 @@
+#dashboard {
+  width: min(1160px, 94%);
+  margin: 30px auto 0;
+}
+#explorer {
+  font-size: 14px;
+}
+#explorer h2,
+#explorer h3 {
+  margin: 0;
+}
+#explorer h2 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+}
+#explorer h3 {
+  font-size: 18px;
+}
+#explorer .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#explorer button {
+  font: 600 14px system-ui;
+  padding: 9px 13px;
+  color: #165267;
+  background: white;
+  border: 1px solid #bdced6;
+  border-radius: 7px;
+  cursor: pointer;
+}
+#explorer .primary {
+  background: #006e65;
+  color: white;
+  border-color: #006e65;
+}
+#explorer button:hover {
+  background: #daf3f1;
+  color: #124353;
+}
+#explorer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#notice,
+#empty {
+  color: #a54120;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.panel,
+.metrics > div {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #dbe5ea;
+  box-shadow: 0 3px 8px #12334706;
+  min-width: 0;
+}
+.panel,
+.metrics {
+  margin: 16px 0;
+}
+.filters,
+.metrics,
+.pair {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.filters {
+  grid-template-columns: 1.6fr 1.25fr 1fr 1fr 1fr;
+  background: #e5eef2;
+}
+#explorer label,
+.distance {
+  font-size: 13px;
+  font-weight: 600;
+}
+#explorer select,
+#explorer input {
+  width: 100%;
+  font-size: 15px;
+  border-color: #b1c5cd;
+  margin-top: 5px;
+}
+.distance {
+  grid-column: span 3;
+}
+.distance > div {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+#explorer .distance input {
+  width: 78px;
+}
+#slider {
+  flex: 1;
+  height: 7px;
+  border: 0;
+  box-shadow: none;
+  margin-top: 5px;
+}
+#slider .noUi-connect {
+  background: #008475;
+}
+#slider .noUi-handle {
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  right: -10px;
+  top: -7px;
+  border: 3px solid white;
+  background: #006e65;
+  box-shadow: 0 1px 5px #16395066;
+  cursor: grab;
+}
+#slider .noUi-handle:before,
+#slider .noUi-handle:after {
+  display: none;
+}
+.metrics > div {
+  color: #455d70;
+  font-weight: 600;
+}
+.metrics strong {
+  display: block;
+  color: #133854;
+  font-size: clamp(21px, 2.6vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.metrics > div:first-child {
+  background: #12344e;
+  color: #d1eceb;
+}
+.metrics > div:first-child strong {
+  color: #83ebd6;
+}
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.pair .panel {
+  margin: 0;
+}
+.frame,
+#map {
+  height: 365px;
+  position: relative;
+}
+#map {
+  border-radius: 8px;
+  background: #d7eaf2;
+  isolation: isolate;
+}
+#map path:focus {
+  outline: none;
+}
+#sales {
+  margin-top: 16px;
+  white-space: nowrap;
+}
+#sales th {
+  background: #edf4f6;
+}
+#sales th:nth-child(2),
+#sales td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+  min-width: 155px;
+}
+#sales button {
+  background: none;
+  padding: 0;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#sales path {
+  fill: #a4b6c2;
+}
+#sales [aria-sort="ascending"] path:first-child,
+#sales [aria-sort="descending"] path:last-child {
+  fill: #006258;
+}
+#sales tbody tr:hover {
+  background: #f1faf9;
+}
+#comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font-size: 18px;
+  font-weight: 650;
+}
+#comparison > div:nth-child(3n + 1) {
+  grid-column: span 2;
+  color: #506478;
+  font-size: 14px;
+}
+#comparison i {
+  display: block;
+  height: 9px;
+  border-radius: 3px;
+  background: #008475;
+  margin: 5px 0 10px;
+}
+#comparison > div:nth-child(3n) i {
+  background: #275573;
+}
+#explorer > h2:last-child {
+  margin-top: 42px;
+}
+@media (max-width: 900px) {
+  .filters,
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .distance {
+    grid-column: span 2;
+  }
+  .pair:has(.panel) {
+    grid-template-columns: 1fr;
+  }
+  .panel,
+  .metrics > div {
+    padding: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .filters,
+  .metrics {
+    gap: 10px;
+  }
+  .filters label:first-child {
+    grid-column: span 2;
+  }
+  #explorer .distance input {
+    width: 65px;
+  }
+  .metrics > div {
+    font-size: 12px;
+  }
+}
