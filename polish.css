@@ -1,0 +1,338 @@
+#theme {
+  float: right;
+  background: #183d55;
+  border: 1px solid #78bdb6;
+  border-radius: 8px;
+  font:
+    600 14px Inter,
+    sans-serif;
+  color: #fff;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+#theme:hover {
+  background: #006c62;
+}
+h1 {
+  clear: both;
+  padding-top: 5px;
+}
+#status[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.6em;
+  border: 2px solid #6ac6bb;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #status[aria-busy="true"]::before {
+    animation: load 1s linear infinite;
+  }
+}
+@keyframes load {
+  to {
+    transform: rotate(360deg);
+  }
+}
+:focus-visible {
+  outline: 3px solid #00786d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#map path:focus-visible {
+  stroke: #ffad42;
+  stroke-width: 5px;
+}
+#theme:focus-visible {
+  outline-color: #87e4d1;
+}
+#explorer button,
+input,
+select,
+summary,
+nav a {
+  min-height: 40px;
+  box-sizing: border-box;
+}
+summary:hover,
+a:hover {
+  text-decoration: underline;
+}
+#sales th button {
+  min-height: 36px;
+}
+#sales [aria-sort="ascending"] path:last-child,
+#sales [aria-sort="descending"] path:first-child {
+  visibility: hidden;
+}
+#sales [aria-sort="ascending"] button,
+#sales [aria-sort="descending"] button {
+  color: #00584f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#sales th button:hover {
+  color: #00675d;
+}
+#sales td:nth-child(2),
+#sales th:nth-child(2) {
+  max-width: 300px;
+}
+.metrics strong {
+  overflow-wrap: anywhere;
+}
+#explorer .frame {
+  min-width: 0;
+}
+#map {
+  font-family: Inter, sans-serif;
+}
+#map .leaflet-tooltip {
+  font-weight: 600;
+}
+#explorer .filters label,
+#explorer .pair label,
+.controls label {
+  min-width: 0;
+}
+.selection {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+#explorer select,
+.controls select {
+  display: block;
+  max-width: 100%;
+}
+#explorer .graph {
+  overflow: hidden;
+}
+#explorer .graph .frame {
+  height: 410px;
+}
+#explorer #map {
+  height: 390px;
+}
+.scroll {
+  max-width: 100%;
+}
+#quality .scroll {
+  padding-bottom: 6px;
+}
+@media (max-width: 720px) {
+  #theme {
+    font-size: 13px;
+    padding: 9px;
+  }
+  header small {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
+  header {
+    padding-top: 18px;
+  }
+  h1 {
+    padding-top: 14px;
+  }
+  .jump > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    text-align: center;
+  }
+  .jump a {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  html {
+    scroll-padding-top: 92px;
+  }
+  #explorer input,
+  #explorer select,
+  select,
+  input {
+    font-size: 16px;
+  }
+  #explorer .pair:has(#left) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #explorer .metrics > div {
+    padding: 12px 9px;
+  }
+  #explorer .metrics strong {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  .metrics > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #explorer .filters {
+    gap: 14px;
+  }
+  #explorer .filters label:nth-child(2),
+  #explorer .filters label:nth-child(5) {
+    grid-column: span 2;
+  }
+  #explorer .distance input {
+    width: 74px;
+    padding: 6px;
+  }
+  #explorer .distance > div {
+    gap: 16px;
+  }
+  .controls label:has(select) {
+    width: 100%;
+  }
+  .controls select {
+    width: 100%;
+  }
+  .controls input {
+    max-width: 100%;
+  }
+  .controls label:has(input) {
+    flex: 1 1 125px;
+  }
+  main .plot {
+    min-width: 560px;
+  }
+  main .scroll:has(.plot:not([hidden]))::before {
+    content: "Scroll sideways to see the full chart";
+    display: block;
+    color: inherit;
+    font-size: 13px;
+    position: sticky;
+    left: 0;
+    margin-bottom: 8px;
+  }
+  .reading table {
+    font-size: 13px;
+  }
+  .reading th,
+  .reading td {
+    padding: 8px;
+  }
+  #sales th button {
+    min-height: 44px;
+  }
+  #comparison {
+    font-size: 16px;
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --panel: #142b3c;
+  --edge: #395669;
+  --muted: #c3d5e2;
+  --aqua: #80ecd7;
+  --pale: #183f46;
+}
+[data-theme="dark"] body {
+  background: #091b28;
+  color: #edf6fb;
+}
+[data-theme="dark"]
+  :is(section, .panel, .jump, .metrics > div, .reading thead, #sales th) {
+  background: var(--panel);
+  border-color: var(--edge);
+  color: #edf6fb;
+}
+[data-theme="dark"]
+  :is(p, dd, .reading p, .metrics > div, #comparison > div:nth-child(3n + 1)) {
+  color: var(--muted);
+}
+[data-theme="dark"] :is(a, summary, .jump a, #status, .metrics strong) {
+  color: var(--aqua);
+}
+[data-theme="dark"]
+  :is(
+    .answer,
+    .win,
+    b,
+    nav a,
+    .metrics > div:first-child,
+    #sales tbody tr:hover
+  ) {
+  color: #adf9ec;
+  background: var(--pale);
+}
+[data-theme="dark"] :is(nav a:hover, .jump a:hover) {
+  background: #28515b;
+  color: #fff;
+}
+[data-theme="dark"] :is(td, th, dt, details) {
+  border-color: var(--edge);
+}
+[data-theme="dark"]
+  :is(input, select, #explorer input, #explorer select, #explorer button) {
+  background: #0d2232;
+  color: #eef7ff;
+  border-color: #7091a3;
+}
+[data-theme="dark"] input::placeholder {
+  color: #b8cad4;
+}
+[data-theme="dark"] #explorer button.primary {
+  background: #73e3cc;
+  color: #102c39;
+}
+[data-theme="dark"] #explorer button:enabled:hover {
+  background: #235163;
+  color: #fff;
+}
+[data-theme="dark"] #sales th button {
+  background: transparent;
+  color: #ecfaff;
+}
+[data-theme="dark"] #sales th[aria-sort]:not([aria-sort="none"]) path {
+  fill: var(--aqua);
+}
+[data-theme="dark"] #sales th[aria-sort]:not([aria-sort="none"]) button {
+  color: var(--aqua);
+}
+[data-theme="dark"] #map {
+  background: #0e2433;
+}
+[data-theme="dark"] #map path:not(.leaflet-interactive) {
+  fill: #264358;
+  stroke: #668197;
+}
+[data-theme="dark"] #map path[aria-pressed="false"] {
+  fill: #44d8bc;
+  stroke: #102734;
+}
+[data-theme="dark"] #map path[aria-pressed="true"] {
+  fill: #ff905a;
+}
+[data-theme="dark"]
+  #map
+  :is(.leaflet-control-attribution, .leaflet-tooltip, .leaflet-bar a) {
+  background: #102734;
+  color: #fff;
+}
+[data-theme="dark"] #map .leaflet-control-attribution a {
+  color: var(--aqua);
+}
+[data-theme="dark"] #comparison > div:nth-child(3n) i {
+  background: #91bbef;
+}
+[data-theme="dark"] #comparison > div:nth-child(3n + 2) i,
+[data-theme="dark"] #slider .noUi-connect {
+  background: #55cdb7;
+}
+[data-theme="dark"] :is(#empty, #notice) {
+  color: #ffc39b;
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--aqua);
+  box-shadow: 0 0 0 3px #0d2232;
+}
+.selection[hidden] {
+  display: none;
+}

@@ -3,14 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>College Town Housing Insights</title>
-    <link rel="icon" href="data:," />
+    <title>College Town Housing Insights · U.S. Sales Explorer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="vendor/papaparse.min.js"></script>
     <script defer src="vendor/chart.umd.min.js"></script>
     <link rel="stylesheet" href="vendor/leaflet.css" />
     <link rel="stylesheet" href="vendor/nouislider.min.css" />
     <link rel="stylesheet" href="explorer.css" />
+    <link rel="stylesheet" href="polish.css" />
+    <script defer src="theme.js"></script>
     <script defer src="vendor/leaflet.js"></script>
     <script defer src="vendor/topojson-client.min.js"></script>
     <script defer src="vendor/nouislider.min.js"></script>
@@ -28,9 +30,10 @@
   <body>
     <header>
       <div>
+        <button id="theme" type="button">Dark mode</button>
         <small>U.S. RESIDENTIAL MARKETS</small>
         <h1>College Town Housing Insights</h1>
-        <p id="status">Loading sales…</p>
+        <p id="status" role="status" aria-busy="true">Loading sales and building charts…</p>
         <p>
           Prices include $10,000 through $5,000,000 unless marked otherwise.
           Each listing counts separately. Campus areas follow the nearest
@@ -132,7 +135,7 @@
               ><button id="next">Next</button>
             </div>
           </div>
-          <div class="scroll">
+          <div class="scroll" tabindex="0">
             <table id="sales">
               <thead>
                 <tr></tr>

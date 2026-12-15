@@ -85,6 +85,7 @@ function initExplorer(sales) {
       .bindTooltip(city);
     marker.on("click", () => {
       el("city").value = city;
+      el("city").dispatchEvent(new Event("change"));
       map.setView(center, 10, { animate: false });
       update();
     });
@@ -98,6 +99,19 @@ function initExplorer(sales) {
   el("explorer").hidden = false;
   map.invalidateSize();
   fit();
+  for (const marker of markers.values()) {
+    const node = marker.getElement();
+    node.setAttribute("role", "button");
+    node.setAttribute("tabindex", "0");
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        marker.fire("click");
+      }
+    });
+    node.addEventListener("focus", () => marker.openTooltip());
+    node.addEventListener("blur", () => marker.closeTooltip());
+  }
   new ResizeObserver(() => map.invalidateSize()).observe(el("map"));
   fetch("vendor/states-10m.json")
     .then((r) => r.json())
@@ -192,11 +206,20 @@ function initExplorer(sales) {
           {
             label: horizontal ? "Median price" : "Sales",
             data: values,
-            backgroundColor: horizontal ? "#275573" : line ? "#00847518" : teal,
-            borderColor: teal,
+            backgroundColor: () =>
+              horizontal
+                ? isDark()
+                  ? "#87bcdb"
+                  : "#275573"
+                : line
+                  ? "#00847518"
+                  : isDark()
+                    ? "#42cbb3"
+                    : teal,
+            borderColor: () => (isDark() ? "#60dfcb" : teal),
             borderWidth: line ? 2 : 0,
             pointRadius: 2,
-            pointBackgroundColor: teal,
+            pointBackgroundColor: () => (isDark() ? "#60dfcb" : teal),
             fill: line,
             borderRadius: 3,
           },
@@ -286,6 +309,8 @@ function initExplorer(sales) {
       sorted.map((r) => r[1]),
     );
   }
+  el("sales").setAttribute("aria-label", "Matching sales, sortable columns");
+  el("sales").parentElement.tabIndex = 0;
   const columns = {
     city: "City",
     campus: "Campus area",
@@ -404,7 +429,9 @@ function initExplorer(sales) {
       marker.setStyle({
         fillColor: active ? orange : teal,
       });
-      if (active) marker.bringToFront();
+      marker.getElement().setAttribute("aria-pressed", String(active));
+      if (active && document.activeElement !== marker.getElement())
+        marker.bringToFront();
       marker.getElement().setAttribute("aria-label", city);
     }
     $(".metrics").innerHTML = metrics(results)

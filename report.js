@@ -50,8 +50,10 @@ function section(n, title, note, controls = {}) {
     title +
     "</h2><p>" +
     note +
-    '</p><div class="controls"></div><p class="answer" aria-live="polite"></p><div class="scroll"><div class="plot"><canvas></canvas></div></div><details><summary>View exact values</summary><div class="scroll"><table></table></div></details>';
+    '</p><div class="controls"></div><p class="answer" aria-live="polite"></p><div class="scroll" tabindex="0" role="region" aria-label="Chart, scroll horizontally for more"><div class="plot"><canvas></canvas></div></div><details><summary>View exact values</summary><div class="scroll"><table></table></div></details>';
   $("main").append(el);
+  el.querySelector("table").setAttribute("aria-label", title);
+  el.querySelector("details .scroll").tabIndex = 0;
   const inputs = Object.entries(controls).map(([name, [value, options]]) => {
     const label = document.createElement("label");
     label.textContent = name;
@@ -141,7 +143,14 @@ function section(n, title, note, controls = {}) {
         grid: { display: false },
         ticks: {
           autoSkip: false,
-          color: (ctx) => (rows[ctx.index]?.win ? "#006455" : "#36536a"),
+          color: (ctx) =>
+            rows[ctx.index]?.win
+              ? isDark()
+                ? "#75f3d5"
+                : "#006455"
+              : isDark()
+                ? "#d8e9f4"
+                : "#36536a",
           font: (ctx) => ({ weight: rows[ctx.index]?.win ? 750 : 500 }),
         },
       };
@@ -150,7 +159,10 @@ function section(n, title, note, controls = {}) {
         data: rows.map((r) => r[j]),
         backgroundColor:
           series.length === 1
-            ? colors
+            ? (ctx) =>
+                isDark() && rows[ctx.dataIndex]?.win
+                  ? "#54e6c7"
+                  : colors[ctx.dataIndex]
             : rows.map((r) =>
                 r.win ? (k ? "#60cdbc" : teal) : k ? "#99b9d7" : blue,
               ),
@@ -173,7 +185,8 @@ function section(n, title, note, controls = {}) {
               pointRadius: k ? 4 : 8,
               order: k ? 0 : 1,
               pointStyle: k ? "circle" : "rectRot",
-              pointBackgroundColor: k ? "#102d49" : "#60cdbc",
+              pointBackgroundColor: () =>
+                k ? (isDark() ? "#ffffff" : "#102d49") : "#60cdbc",
             }
           : {}),
       }));
@@ -256,7 +269,8 @@ function build(data) {
   const byCampus = (fn) => group(campuses, "campus", clean, fn);
   function extremes(rows, format, high, low, index = 1) {
     const values = rows.map((r) => r[index]).filter(Number.isFinite);
-    if (!values.length) return "No eligible sales.";
+    if (!values.length)
+      return "No eligible sales. Try a wider price range or a different bedroom count.";
     return [high, low]
       .map((label, i) => {
         if (!label) return "";
@@ -572,7 +586,7 @@ function build(data) {
           " miles across " +
           fmt(distances.length) +
           " recorded distances."
-        : "No distances available.");
+        : "No distances available. Try a higher budget or fewer bedrooms.");
     if (!distances.length) return { answer };
     const rows = Array.from(
       { length: Math.floor(Math.max(...distances)) + 1 },
@@ -621,8 +635,10 @@ fetch("data/college_town_home_sales.csv")
     }).data.map(parse);
     build(sales);
     if (sales.length) initExplorer(sales.filter(valid));
+    trackChoices();
   })
   .catch((error) => {
     console.error(error);
     $("#status").textContent = "Unable to load the report. Please refresh.";
-  });
+  })
+  .finally(() => $("#status").setAttribute("aria-busy", "false"));
